@@ -1,0 +1,35 @@
+{
+  "name": "udodi-select",
+  "version": "1.0.0",
+  "description": "Accessible, consumer-styled select component for Udodi",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && node scripts/postbuild.js",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "udodi": "^1.2.0"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  }
+}
