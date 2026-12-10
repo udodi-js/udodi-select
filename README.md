@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![npm downloads](https://img.shields.io/npm/dm/udodi-select.svg?label=npm%20downloads)](https://www.npmjs.com/package/udodi-select)
 
-Udodi Select is an accessible, consumer-styled single- and multiple-select component for [Udodi](https://udodi.dev). It uses Udodi's component, template, binding, and lifecycle APIs, integrates with Udodi Forms, and positions its popup against the trigger. The package ships no visual theme; your application owns the CSS.
+Udodi Select is an accessible, consumer-styled single and multiple-select component for [Udodi](https://udodi.dev). It uses Udodi's component, template, binding, and lifecycle APIs, integrates with Udodi Forms, and positions its popup against the trigger. The package ships no visual theme; your application owns the CSS.
 
 ## Installation
 
