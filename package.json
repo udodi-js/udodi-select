@@ -1,7 +1,12 @@
 {
   "name": "udodi-select",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Accessible, consumer-styled select component for Udodi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/udodi-js/udodi-select.git"
+  },
+  "homepage": "https://udodi.dev/udodi-select/",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
