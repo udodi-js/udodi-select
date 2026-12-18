@@ -14,6 +14,12 @@ export interface UdodiSelectOption<
 	disabled?: boolean;
 }
 
+/** Helpers passed to a custom selected-value template renderer. */
+export interface UdodiSelectValueRenderContext {
+	/** Escape dynamic text or an attribute value before interpolating it into `html`. */
+	escape(value: unknown): string;
+}
+
 /** Validation events that can trigger a Udodi Forms field. */
 export type UdodiSelectTrigger =
 	| "live"
@@ -55,6 +61,13 @@ export interface UdodiSelectProps<
 	disabled?: MaybeReactive<boolean>;
 	/** Additional class names merged with the root `udodi-select` class. */
 	class?: MaybeReactive<string>;
+	/** Additional class names applied to the teleported popup. */
+	popupClass?: MaybeReactive<string>;
+	/** Custom safe HTML template for the selected value; omitted to show its label. */
+	renderValue?: (
+		option: UdodiSelectOption<Value>,
+		context: UdodiSelectValueRenderContext,
+	) => string;
 	/** Root element id; also prefixes the generated listbox id. */
 	id?: MaybeReactive<string>;
 	/** Popup side/alignment relative to the trigger; defaults to bottom-start. */
