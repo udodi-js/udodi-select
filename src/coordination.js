@@ -20,6 +20,7 @@ function closeOutside(event) {
 /** Installs the shared document listener when the first select opens. */
 function ensureListener() {
 	if (listening) return;
+	
 	document.addEventListener("pointerdown", closeOutside, true);
 	listening = true;
 }
@@ -27,6 +28,7 @@ function ensureListener() {
 /** Removes the shared document listener after the final select closes. */
 function releaseListenerIfIdle() {
 	if (openInstances.size || !listening) return;
+
 	document.removeEventListener("pointerdown", closeOutside, true);
 	listening = false;
 }
@@ -43,6 +45,7 @@ export function trackOpenSelect(root, popup, close) {
 	const instance = { root, popup };
 	openInstances.set(instance, close);
 	ensureListener();
+
 	return () => {
 		openInstances.delete(instance);
 		releaseListenerIfIdle();
@@ -65,6 +68,7 @@ export function trackOpenSelect(root, popup, close) {
 export function trackAnchoredPopup(anchor, popup, getOptions) {
 	let frame = 0;
 	let released = false;
+
 	const requestFrame = window.requestAnimationFrame?.bind(window) ||
 		((callback) => window.setTimeout(callback, 16));
 	const cancelFrame = window.cancelAnimationFrame?.bind(window) ||
@@ -72,6 +76,7 @@ export function trackAnchoredPopup(anchor, popup, getOptions) {
 
 	const update = () => {
 		if (released || frame) return;
+
 		frame = requestFrame(() => {
 			frame = 0;
 			if (released || !anchor.isConnected || !popup.isConnected) return;
@@ -82,25 +87,31 @@ export function trackAnchoredPopup(anchor, popup, getOptions) {
 	const resizeObserver = typeof ResizeObserver === "function"
 		? new ResizeObserver(update)
 		: null;
+	
 	resizeObserver?.observe(anchor);
 	resizeObserver?.observe(popup);
 	window.addEventListener("resize", update);
 	window.addEventListener("scroll", update, true);
 	window.visualViewport?.addEventListener("resize", update);
 	window.visualViewport?.addEventListener("scroll", update);
+
 	update();
 
 	return {
 		update,
 		release() {
 			if (released) return;
+
 			released = true;
+
 			if (frame) cancelFrame(frame);
+
 			resizeObserver?.disconnect();
 			window.removeEventListener("resize", update);
 			window.removeEventListener("scroll", update, true);
 			window.visualViewport?.removeEventListener("resize", update);
 			window.visualViewport?.removeEventListener("scroll", update);
+
 			popup.style.removeProperty("position");
 			popup.style.removeProperty("top");
 			popup.style.removeProperty("left");
@@ -186,5 +197,6 @@ function parsePlacement(placement) {
 	const alignment = ["center", "end"].includes(rawAlignment)
 		? rawAlignment
 		: "start";
+	
 	return [side, alignment];
 }
