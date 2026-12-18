@@ -1,5 +1,5 @@
 import * as Udodi from "udodi";
-import { normalizeOptions, safeImageUrl, selectedArray } from "./options.js";
+import { escapeValueMarkup, normalizeOptions, safeImageUrl, safeValueTemplate, selectedArray } from "./options.js";
 import { trackAnchoredPopup, trackOpenSelect } from "./coordination.js";
 
 /** @typedef {import("./index.d.ts").UdodiSelectProps} UdodiSelectProps */
@@ -9,7 +9,7 @@ const rootsByContext = new WeakMap();
 const openReleases = new WeakMap();
 const popupPositions = new WeakMap();
 const emptyValue = (multiple) => (multiple ? [] : null);
-const { createComponent, registerFormField } = Udodi;
+const { createComponent, effect, registerFormField } = Udodi;
 
 /**
  * Internal Udodi component that owns interaction state and adapts the public
@@ -87,6 +87,10 @@ const UdodiSelectComponent = createComponent({
 			]
 				.filter(Boolean)
 				.join(" ");
+		},
+
+		popupClass(ctx) {
+			return typeof ctx.popupClass === "string" ? ctx.popupClass : "";
 		},
 
 		listboxId(ctx) {
@@ -489,7 +493,7 @@ const UdodiSelectComponent = createComponent({
 				@attr="aria-label=ariaLabel aria-expanded=ariaExpanded aria-controls=listboxId aria-activedescendant=activeOptionId aria-invalid=ariaInvalid aria-required=ariaRequired aria-disabled=ariaDisabled disabled=isDisabled=>'disabled'"
 				@on="click=toggleOpen keydown=onTriggerKeydown"
 			>
-				<span data-part="value" @text="displayValue"></span>
+				<span data-part="value" @ref="valueContent" @text="displayValue"></span>
 			</button>
 			<button
 				type="button"
@@ -498,7 +502,7 @@ const UdodiSelectComponent = createComponent({
 				@on="click=clearSelection"
 				aria-label="Clear selection"
 			>Clear</button>
-			<div data-part="popup" @ref="popup" @show="open" @teleport="overlay">
+			<div data-part="popup" data-udodi-select-popup @attr="class=popupClass" @ref="popup" @show="open" @teleport="overlay">
 				<input
 					type="search"
 					data-part="search"
@@ -557,6 +561,34 @@ const UdodiSelectComponent = createComponent({
 			ctx.defaultValue !== undefined
 		) {
 			ctx.internalValue = ctx.defaultValue;
+		}
+
+		if (typeof ctx.renderValue === "function") {
+			const stopRenderingValue = effect(() => {
+				const target = ctx.refs.valueContent;
+				if (!target) return;
+				if (ctx.multiple) {
+					target.textContent = ctx.displayValue;
+					return;
+				}
+
+				const option = ctx.selectedOption;
+				if (!option) {
+					target.textContent = ctx.placeholderText;
+					return;
+				}
+
+				try {
+					target.replaceChildren(safeValueTemplate(ctx.renderValue(option, {
+						escape: escapeValueMarkup,
+					})));
+				} catch (error) {
+					console.error("[udodi-select] renderValue failed:", error);
+					target.textContent = String(option.label);
+				}
+			});
+
+			ctx.cleanup(stopRenderingValue);
 		}
 
 		if (ctx.fieldName && typeof registerFormField === "function") {

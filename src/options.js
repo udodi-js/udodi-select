@@ -87,3 +87,66 @@ export function safeImageUrl(value) {
 		return "";
 	}
 }
+
+/**
+ * Parses and sanitizes consumer-authored value template markup before it is
+ * inserted into the trigger. Keep the renderer presentation-only by removing
+ * executable elements, event handlers, Udodi directives, inline styles, and
+ * unsafe URL attributes.
+ *
+ * @param {unknown} markup
+ * @returns {DocumentFragment}
+ */
+export function safeValueTemplate(markup) {
+	const template = document.createElement("template");
+	template.innerHTML = typeof markup === "string" ? markup : "";
+
+	const blockedElements = new Set([
+		"A", "AUDIO", "BASE", "BUTTON", "DETAILS", "EMBED", "FORM", "IFRAME",
+		"INPUT", "LINK", "META", "OBJECT", "SCRIPT", "SELECT", "SOURCE", "STYLE",
+		"SUMMARY", "TEXTAREA", "VIDEO",
+	]);
+	const unsafeUrlAttributes = new Set([
+		"action", "formaction", "href", "poster", "src", "xlink:href",
+	]);
+	const elements = template.content.querySelectorAll("*");
+
+	for (const element of elements) {
+		if (blockedElements.has(element.tagName)) {
+			element.remove();
+			continue;
+		}
+
+		for (const attribute of [...element.attributes]) {
+			const name = attribute.name.toLowerCase();
+			if (
+				name.startsWith("on") ||
+				name.startsWith("@") ||
+				name === "style" ||
+				name === "srcdoc"
+			) {
+				element.removeAttribute(attribute.name);
+				continue;
+			}
+
+			if (unsafeUrlAttributes.has(name)) {
+				const safeUrl = safeImageUrl(attribute.value);
+				if (safeUrl) element.setAttribute(attribute.name, safeUrl);
+				else element.removeAttribute(attribute.name);
+			}
+		}
+	}
+
+	return template.content;
+}
+
+/** Escapes dynamic text or attribute values for a renderValue HTML template. */
+export function escapeValueMarkup(value) {
+	return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+		"&": "&amp;",
+		"<": "&lt;",
+		">": "&gt;",
+		'"': "&quot;",
+		"'": "&#39;",
+	})[character]);
+}
