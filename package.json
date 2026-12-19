@@ -1,19 +1,25 @@
 {
   "name": "udodi-select",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Accessible, consumer-styled select component for Udodi",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/udodi-js/udodi-select.git"
   },
+  "license": "MIT",
+  "author": "Attamah Celestine .C",
   "homepage": "https://udodi.dev/udodi-select/",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "browser": "./dist/index.js",
+  "unpkg": "./dist/udodi-select.global.js",
+  "jsdelivr": "./dist/udodi-select.global.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
       "import": "./dist/index.js"
     }
   },

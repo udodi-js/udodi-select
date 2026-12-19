@@ -32,6 +32,9 @@ const REQUIRED_PACKAGE_FIELDS = [
 	"main",
 	"module",
 	"types",
+	"browser",
+	"unpkg",
+	"jsdelivr",
 	"exports",
 	"files",
 	"peerDependencies",
@@ -124,6 +127,9 @@ async function verifyPackageJson() {
 		packageJson.main,
 		packageJson.module,
 		packageJson.types,
+		packageJson.browser,
+		packageJson.unpkg,
+		packageJson.jsdelivr,
 		rootExport.import,
 		rootExport.types,
 	].filter(Boolean);
@@ -229,6 +235,9 @@ async function main() {
 	}
 	if (!(await exists(join(DIST, "index.js")))) {
 		throw new Error("Expected tsup output missing: dist/index.js");
+	}
+	if (!(await exists(join(DIST, "udodi-select.global.js")))) {
+		throw new Error("Expected tsup IIFE output missing: dist/udodi-select.global.js");
 	}
 
 	await copyFiles();
