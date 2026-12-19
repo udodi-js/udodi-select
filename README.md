@@ -4,17 +4,32 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![npm downloads](https://img.shields.io/npm/dm/udodi-select.svg?label=npm%20downloads)](https://www.npmjs.com/package/udodi-select)
 
-Udodi Select is an accessible, consumer-styled single- and multiple-select component for [Udodi](https://udodi.dev). It follows Udodi's component, template, binding, and lifecycle conventions and integrates with Udodi Forms.
+Udodi Select is an accessible, consumer-styled single and multiple-select component for [Udodi](https://udodi.dev). It follows Udodi's component, template, binding, and lifecycle conventions and integrates with Udodi Forms.
 
 The package includes interaction behavior, accessibility attributes, native form values, and anchored popup positioning, but no CSS. Your application controls the visual design.
 
 ## Installation
 
-```sh
-npm install udodi udodi-select
+`udodi` is a peer dependency. Use Udodi `1.2.0` or a compatible newer `1.x` release. Forms integration uses the public `registerFormField()` API introduced in Udodi 1.2.0.
+
+### CDN
+```html
+<script src="https://cdn.jsdelivr.net/npm/udodi@1.2.0/dist/index.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/udodi-select@1.0.2/dist/udodi-select.global.js"></script>
+```
+```javascript
+const { UdodiSelect } = window.UdodiSelect;
+const { bindProp, createComponent, html, render } = window.Udodi;
 ```
 
-`udodi` is a peer dependency. Use Udodi `1.2.0` or a compatible newer `1.x` release. Forms integration uses the public `registerFormField()` API introduced in Udodi 1.2.0.
+### Package Manager
+```bash
+npm install udodi udodi-select
+```
+```javascript
+import { bindProp, createComponent, html, render } from "udodi";
+import { UdodiSelect } from "udodi-select";
+```
 
 ## Quick start
 
