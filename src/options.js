@@ -25,7 +25,7 @@ export function normalizeOptions(options) {
 
 	for (const option of options) {
 		if (!option || typeof option !== "object") continue;
-		if (!isPrimitive(option.value) || option.label == null) continue;
+		if (!isPrimitive(option.value) || option.value === "" || option.label == null) continue;
 		if (seen.has(option.value)) continue;
 
 		seen.add(option.value);
@@ -52,6 +52,7 @@ export function selectedArray(value, multiple) {
 		for (const item of value) {
 			if (
 				isPrimitive(item) &&
+				item !== "" &&
 				!unique.some((existing) => Object.is(existing, item))
 			) {
 				unique.push(item);

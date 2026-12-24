@@ -15,7 +15,7 @@ The package includes interaction behavior, accessibility attributes, native form
 ### CDN
 ```html
 <script src="https://cdn.jsdelivr.net/npm/udodi@1.2.0/dist/index.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/udodi-select@1.0.2/dist/udodi-select.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/udodi-select@1.0.3/dist/udodi-select.global.js"></script>
 ```
 ```javascript
 const { UdodiSelect } = window.UdodiSelect;
@@ -98,7 +98,7 @@ In controlled mode, the parent owns `value` and must update it in `onChange`. Us
 
 ## Options and values
 
-An option has a primitive `value` and a text `label`. `description`, `image`, and `disabled` are optional:
+An option has a non-empty primitive `value` and a text `label`. The empty string is reserved for the unselected state, so option records with `value: ""` are ignored. `description`, `image`, and `disabled` are optional:
 
 ```js
 {

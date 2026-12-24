@@ -3,7 +3,7 @@ import type { ComponentFactory, ReactiveBinding } from "udodi";
 /** A prop accepted either as a snapshot or a live Udodi binding. */
 type MaybeReactive<T> = T | ReactiveBinding<T>;
 
-/** A primitive-valued option rendered by Udodi Select. */
+/** An option with a non-empty primitive value rendered by Udodi Select. */
 export interface UdodiSelectOption<
 	Value extends string | number | boolean = string,
 > {
