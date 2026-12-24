@@ -1,6 +1,6 @@
 {
   "name": "udodi-select",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Accessible, consumer-styled select component for Udodi",
   "repository": {
     "type": "git",
