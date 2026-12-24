@@ -89,7 +89,7 @@ const UdodiSelectComponent = createComponent({
 				.join(" ");
 		},
 
-		popupClass(ctx) {
+		resolvedPopupClass(ctx) {
 			return typeof ctx.popupClass === "string" ? ctx.popupClass : "";
 		},
 
@@ -493,7 +493,7 @@ const UdodiSelectComponent = createComponent({
 				@attr="aria-label=ariaLabel aria-expanded=ariaExpanded aria-controls=listboxId aria-activedescendant=activeOptionId aria-invalid=ariaInvalid aria-required=ariaRequired aria-disabled=ariaDisabled disabled=isDisabled=>'disabled'"
 				@on="click=toggleOpen keydown=onTriggerKeydown"
 			>
-				<span data-part="value" @ref="valueContent" @text="displayValue"></span>
+				<span data-part="value" @ref="valueContent"></span>
 			</button>
 			<button
 				type="button"
@@ -502,7 +502,7 @@ const UdodiSelectComponent = createComponent({
 				@on="click=clearSelection"
 				aria-label="Clear selection"
 			>Clear</button>
-			<div data-part="popup" data-udodi-select-popup @attr="class=popupClass" @ref="popup" @show="open" @teleport="overlay">
+			<div data-part="popup" data-udodi-select-popup @attr="class=resolvedPopupClass" @ref="popup" @show="open" @teleport="overlay">
 				<input
 					type="search"
 					data-part="search"
@@ -563,21 +563,11 @@ const UdodiSelectComponent = createComponent({
 			ctx.internalValue = ctx.defaultValue;
 		}
 
-		if (typeof ctx.renderValue === "function") {
-			const stopRenderingValue = effect(() => {
-				const target = ctx.refs.valueContent;
-				if (!target) return;
-				if (ctx.multiple) {
-					target.textContent = ctx.displayValue;
-					return;
-				}
-
-				const option = ctx.selectedOption;
-				if (!option) {
-					target.textContent = ctx.placeholderText;
-					return;
-				}
-
+		const stopRenderingValue = effect(() => {
+			const target = ctx.refs.valueContent;
+			if (!target) return;
+			const option = ctx.selectedOption;
+			if (!ctx.multiple && option && typeof ctx.renderValue === "function") {
 				try {
 					target.replaceChildren(safeValueTemplate(ctx.renderValue(option, {
 						escape: escapeValueMarkup,
@@ -586,10 +576,12 @@ const UdodiSelectComponent = createComponent({
 					console.error("[udodi-select] renderValue failed:", error);
 					target.textContent = String(option.label);
 				}
-			});
+				return;
+			}
+			target.textContent = ctx.displayValue;
+		});
 
-			ctx.cleanup(stopRenderingValue);
-		}
+		ctx.cleanup(stopRenderingValue);
 
 		if (ctx.fieldName && typeof registerFormField === "function") {
 			const trigger = root.querySelector('[data-part="trigger"]');
